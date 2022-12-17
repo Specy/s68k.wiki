@@ -55,6 +55,7 @@ type ParsedLine = {
 type RegisterOperand = //A single register
     { type: "Address", value: number } |
     {type: "Data", value: number}
+
 type LexedLine = //The lexed instruction line
     {
         type: "Instruction"
@@ -143,21 +144,21 @@ This class is the main interface to the library, it has some utility methods to 
 ## Compilation
 Given the m68k code and the size of the memory, it will return the CompilationResult, which, if successful, will contain the Interpreter. Optionally you can pass an InterpreterOptions object to configure the interpreter
 ```typescript
-    static compile(code: string, memorySize: number, options?: InterpreterOptions): CompilationResult 
+static compile(code: string, memorySize: number, options?: InterpreterOptions): CompilationResult 
 ```
 ## Semantic check
 It will execute lex and semantic checking to verify if there are any errors in the code, returns a list of SemanticErrors
 ```typescript
-    static semanticCheck(code: string): SemanticError[]
+static semanticCheck(code: string): SemanticError[]
 ```
 ## Lexing
 It will execute the lexing on the given code, this does not check for semantic errors, it will return a list of tokens
 ```typescript
-    static lex(code: string): ParsedLine[]
+static lex(code: string): ParsedLine[]
 ```
 Alternatively you can lex a single line
 ```typescript
-    static lexOne(line: string): ParsedLine
+static lexOne(line: string): ParsedLine
 ```
 
 Instead of using the static methods, you can use the constructor to create a new S68k wrapper that will encapsulate the code and provide similar utility methods as the static ones.
