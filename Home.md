@@ -214,7 +214,7 @@ The last executed instruction, plus the current status of the interpreter
 type Step = [instruction: InstructionLine, status: InterpreterStatus]
 ```
 
-### MutationOperation
+## MutationOperation
 The mutation operation that was caused by the last instruction
 ```typescript
 type MutationOperation = 
