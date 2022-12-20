@@ -290,7 +290,16 @@ class Interpreter {
 
     //Steps one instruction, returns the step object containing the 
     //last executed instruction and the current status
+    //WARNING: if you are going to execute this function many times and ignore the result
+    //it will run approximately 10x slower as it needs to create the js object for the 
+    //return value, if you only need to step, use stepGetStatus()
     step(): Step 
+
+    //steps and returns the status of the interpreter, faster than step()
+    stepGetStatus(): InterpreterStatus
+    
+    //returns the last executed instruction 
+    getLastInstruction(): InstructionLine
 
     //Runs the program until it is interrupted or terminated
     run(): InterpreterStatus
