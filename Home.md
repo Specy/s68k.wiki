@@ -1,4 +1,4 @@
-# Updated for version v2.3.0
+# Updated for version v2.3.2
 For the ts library on npm visit [here](https://www.npmjs.com/package/s68k).
 # Interfaces & Types
 ## CompilationResult
